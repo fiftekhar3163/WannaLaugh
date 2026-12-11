@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="MD Fahim" />
-    <meta name="description" content="Wanna Laugh" />
+    <meta name="author" content="Md Fahim Iftekhar" />
+    <meta name="description" content="Wanna Laugh: get a random joke at the press of a button." />
     <meta
       name="keywords"
-      content="OS, language, laugh, jokes, fun"
+      content="laugh, jokes, fun, random joke"
     />
     <title>Wanna Laugh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,19 +32,22 @@
   </head>
   <body>
     <main class="container">
-        <div class="flex flex-col center gap-2 h-100">
-          <div class="content">
-            <div class="flex center loader-container hide-spinner">
-              <span class="loader">
-                <i class="fa-solid fa-spinner"></i>
-              </span>
-            </div>
-            <div class="joke-question text-center"></div>
-            <div class="joke-answer text-center"></div>
-
+      <div class="flex flex-col center gap-2 h-100">
+        <h1 class="title">Wanna Laugh?</h1>
+        <div class="content" aria-live="polite">
+          <div class="flex center loader-container hide-spinner">
+            <span class="loader">
+              <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+              <span class="sr-only">Loading a joke</span>
+            </span>
           </div>
-          <button id="btn-get-jokes">Wanna laugh</button>
-                  
+          <p class="joke-question text-center">Press the button for a random joke.</p>
+          <p class="joke-answer text-center"></p>
+          <p class="joke-error text-center"></p>
+        </div>
+        <div class="flex center gap-1">
+          <button id="btn-reveal" class="btn btn-secondary" hidden>Show punchline</button>
+          <button id="btn-get-jokes" class="btn">Wanna laugh</button>
         </div>
       </div>
     </main>

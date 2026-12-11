@@ -1,43 +1,47 @@
-## Tutorial
+# Wanna Laugh
 
-In this tutorial you will get to know, how to make a random
-joks making for unlimited fun.
+A small web app that shows a random joke at the press of a button. It reads the setup first and lets you guess before you reveal the punchline.
 
-### Demo
+## Live demo
 
-click [here](https://fiftekhar3163.github.io/WannaLaugh/) to test my website.
+[fiftekhar3163.github.io/WannaLaugh](https://fiftekhar3163.github.io/WannaLaugh/)
 
-## API Host
+## Features
 
-API host link `https://official-joke-api.appspot.com/jokes/random`
+- **Random jokes:** each press of **Wanna laugh** fetches a new joke from the [Official Joke API](https://github.com/15Dkatz/official_joke_api).
+- **Guess first:** the setup shows on its own, and **Show punchline** reveals the answer.
+- **Loading spinner:** shows while a joke is on its way, and the button is disabled so it can't be pressed twice.
+- **Works offline too:** if the API can't be reached, the app says so and shows a joke from its own small list instead.
 
-## Fetch API in Action
+## How the API call works
 
-using `fetch()` to connect the API with the code. This initiates a fetch request to the URL stored in API_HOST. It then processes the response as JSON and continues to the next `then` block.
+The app uses `fetch()` with `async`/`await`:
 
-````javascript
-const API_HOST=`https://official-joke-api.appspot.com/jokes/random`
+```javascript
+const API_HOST = `https://official-joke-api.appspot.com/jokes/random`;
 
-let spinner = document.querySelector(".loader-container")
-let jokeQ= document.querySelector(".joke-question");
-let jokeA=document.querySelector(".joke-answer")
-let getButton = document.getElementById("btn-get-jokes")
+async function getJoke() {
+  try {
+    const res = await fetch(API_HOST);
+    if (!res.ok) throw new Error(`Joke API answered ${res.status}`);
+    const data = await res.json(); // { setup, punchline }
+    showJoke(data);
+  } catch (err) {
+    showJoke(backupJoke()); // fall back to a built-in joke
+  }
+}
+```
 
-//When page is fully loaded.
-document.addEventListener("DOMContentLoaded",function(){
+## Run it locally
 
-    getButton.addEventListener("click",function(){
-        spinner.classList.add("show-spinner");
-        jokeQ.textContent="";
-        jokeA.textContent="";
-        fetch(API_HOST).then(res =>  res.json()).then(data => {
-            jokeQ.textContent=data.setup;
-            jokeA.textContent=data.punchline;
-            spinner.classList.remove("show-spinner");
+No build step is needed. Clone the repo and open `index.html` in a browser, or serve the folder:
 
-        })
-    })
+```bash
+git clone https://github.com/fiftekhar3163/WannaLaugh.git
+cd WannaLaugh
+npx http-server .
+```
 
-})```
+## Built with
 
-````
+HTML, CSS and plain JavaScript, with Font Awesome icons and the Poppins font.
